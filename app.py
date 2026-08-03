@@ -2,11 +2,16 @@ import joblib
 import pandas as pd
 from fastapi import FastAPI
 from pydantic import BaseModel
+from pathlib import Path
 
 app = FastAPI(title="Customer churn model prediction API", version="1.0")
-label_encoder = joblib.load(r"D:\\CUSTOMER_CURN PREDICTION\\models\\label_encoder.pkl")
-model = joblib.load(r"D:\\CUSTOMER_CURN PREDICTION\\models\\customer_churn_model.pkl")
+from pathlib import Path
+import joblib
 
+BASE_DIR = Path(__file__).resolve().parent
+
+model = joblib.load(BASE_DIR / "models" / "customer_churn_model.pkl")
+label_encoder = joblib.load(BASE_DIR / "models" / "label_encoder.pkl")
 class InputData(BaseModel):
     gender: str
     seniorcitizen: int

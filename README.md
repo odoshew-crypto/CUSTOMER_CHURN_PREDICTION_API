@@ -1,4 +1,5 @@
 # Customer Churn Prediction API
+ITS RUNING PUBLICKY ON ==> Available at your primary URL https://customer-churn-prediction-api-1-qr2p.onrender.com
 
 ## Overview
 
